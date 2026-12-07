@@ -1,131 +1,239 @@
-import { FaGithub, FaAws, FaLinkedin, FaTwitter, FaInstagram, FaCode, FaDatabase, FaTools, FaBrain, FaJava, FaLanguage } from "react-icons/fa";
-import { SiJupyter, SiHuggingface, SiTypescript, SiTailwindcss, SiNextdotjs, SiMongodb, SiPostgresql, SiFigma, SiPython, SiCplusplus, SiJavascript, SiTensorflow, SiPytorch, SiScikitlearn, SiDocker, SiGit, SiPandas, SiRedis } from "react-icons/si";
-import { TbPrompt } from "react-icons/tb";
-import { CiCloud } from "react-icons/ci";
-import { VscAzure } from "react-icons/vsc";
-import { FaSquareXTwitter, FaMeta } from "react-icons/fa6";
+import type { ReactNode } from "react";
+import {
+    FaGithub,
+    FaLinkedin,
+    FaEnvelope,
+    FaBrain,
+    FaLanguage,
+    FaEye,
+    FaDatabase,
+    FaServer,
+    FaChartBar,
+    FaCogs,
+    FaRocket,
+    FaMobileAlt,
+} from "react-icons/fa";
+import {
+    SiPython,
+    SiTypescript,
+    SiTensorflow,
+    SiPytorch,
+    SiScikitlearn,
+    SiOpencv,
+    SiHuggingface,
+    SiReact,
+    SiFastapi,
+    SiNextdotjs,
+    SiStreamlit,
+    SiLangchain,
+    SiPostgresql,
+    SiMysql,
+    SiDocker,
+    SiGit,
+} from "react-icons/si";
+import { TbPrompt, TbDatabaseSearch, TbApi } from "react-icons/tb";
+import { LuGlobe } from "react-icons/lu";
+
+export interface SkillItem {
+    name: string;
+    icon: ReactNode;
+}
+
+export interface EducationItem {
+    degree: string;
+    institution: string;
+    year: string;
+    details: string;
+}
+
+export interface ProjectItem {
+    title: string;
+    subtitle?: string;
+    badge?: string;
+    featured?: boolean;
+    description: string;
+    highlights?: string[];
+    tech: string[];
+    image: string;
+    github?: string;
+    demo?: string;
+    demoLabel?: string;
+}
+
+export interface CertificationItem {
+    title: string;
+    issuer: string;
+    credentialUrl: string;
+}
+
+export interface SocialItem {
+    label: string;
+    icon: ReactNode;
+    href: string;
+}
 
 export const portfolioData = {
     hero: {
         name: "Prince Sachan",
-        title: "Fullstack Developer | AI Enthusiast | Turning Code into Intelligence",
-        description: "I build AI-driven, scalable web applications using modern full-stack technologies. My focus is on integrating Artificial Intelligence, Machine Learning, and data driven systems into real world software solutions that improve efficiency and user experience.",
+        badge: "Open to AI/ML & Full-Stack Roles",
+        title: "AI/ML Engineer & Full-Stack Developer",
+        description:
+            "MCA (AI & Data Science) student building practical intelligent systems — from 100% in-browser AI video captioning to NLP, RAG pipelines, and full-stack applications optimized for consumer hardware.",
         avatar: "/images/avatar.png",
+        highlights: [
+            { label: "Live Product", value: "FreeAutoSubtitles.com" },
+            { label: "Focus", value: "On-Device AI, NLP & RAG" },
+            { label: "Education", value: "MCA (AI & DS) · DBUU" },
+        ],
         actions: {
-            primary: { text: "Contact Me", href: "#contact" },
-            secondary: { text: "View Projects", href: "#projects" },
-            resume: "https://drive.google.com/file/d/1Bz2PYcbCkMm_QkKOi-eWvrhbCWc0RUpK/view?usp=sharing"
-        }
+            primary: { text: "View Projects", href: "#projects" },
+            secondary: { text: "Contact Me", href: "#contact" },
+            resume: "https://drive.google.com/file/d/1dWQtnWRz4C_Bs43f0fTAi8smviqOjSHZ/view?usp=sharing",
+        },
     },
 
     about: {
         title: "About Me",
         description: [
-            "I am a passionate MCA student with a deep interest in Artificial Intelligence, Machine Learning, and Web Development. I love exploring new technologies and building capabilities that solve real-world problems.",
-            "With a strong foundation in computer science and a creative mindset, I enjoy bridging the gap between complex algorithms and user friendly interfaces.",
-            "Currently, I am focusing on advanced AI applications and full-stack web architectures."
+            "I am an MCA student specializing in Artificial Intelligence and Data Science, passionate about building intelligent systems that solve real-world problems cleanly and reliably.",
+            "My work spans NLP, RAG-based systems, computer vision, and on-device AI — including experimenting with model training, fine-tuning, and inference optimization on consumer GPUs and browsers.",
+            "I am actively seeking opportunities in AI/ML, data science, or applied engineering where I can ship impactful products and learn from experienced teams.",
         ],
         education: [
             {
                 degree: "Master of Computer Applications (MCA)",
-                institution: "Dev Bhoomi  Uttarakhand University, Dehradun",
-                year: "2025 - Present",
-                details: "Specializing in AI & Data Science"
+                institution: "Dev Bhoomi Uttarakhand University (DBUU), Dehradun",
+                year: "Sep. 2025 – Present",
+                details: "Specialization in AI & Data Science",
             },
             {
                 degree: "Bachelor of Computer Applications (BCA)",
-                institution: "Babu Banarasi Das University , Lucknow",
-                year: "2021 - 2024",
-                details: "Specializing in AI & Data Science"
-            }
-        ],
-        image: "/video2.mp4"
+                institution: "Babu Banarasi Das University, Lucknow",
+                year: "2021 – 2024",
+                details: "Specialization in AI & Data Science",
+            },
+        ] as EducationItem[],
+        image: "/video2.mp4",
     },
 
     skills: {
         "Programming Languages": [
             { name: "Python", icon: <SiPython /> },
-            { name: "Java", icon: <FaJava /> },
-            { name: "C++", icon: <SiCplusplus /> },
-            { name: "JavaScript", icon: <SiJavascript /> },
-            { name: "TypeScript", icon: <SiTypescript /> }
+            { name: "TypeScript", icon: <SiTypescript /> },
         ],
-        "Web Technologies": [
-            { name: "React", icon: <FaCode /> },
-            { name: "Next.js", icon: <SiNextdotjs /> },
-            { name: "Tailwind CSS", icon: <SiTailwindcss /> },
-        ],
-        "AI / ML Tools": [
-            { name: "TensorFlow", icon: <SiTensorflow /> },
+        "AI / ML Technologies": [
             { name: "PyTorch", icon: <SiPytorch /> },
-            { name: "Scikit-Learn", icon: <SiScikitlearn /> },
-            { name: "RAG", icon: null },
-            { name: "HuggingFace", icon: <SiHuggingface /> },
+            { name: "TensorFlow", icon: <SiTensorflow /> },
+            { name: "Scikit-learn", icon: <SiScikitlearn /> },
+            { name: "OpenCV", icon: <SiOpencv /> },
+            { name: "Hugging Face", icon: <SiHuggingface /> },
             { name: "NLP", icon: <FaLanguage /> },
-            { name: "Generative AI", icon: <FaBrain /> },
-            { name: "Large Language Models(LLMs)" },
-            { name: "Model Fine-Tuning & Prompt Engineering", icon: <TbPrompt /> },
+            { name: "Computer Vision", icon: <FaEye /> },
+            { name: "RAG", icon: <TbDatabaseSearch /> },
+            { name: "Prompt Engineering", icon: <TbPrompt /> },
+            { name: "Fine-Tuning", icon: <FaBrain /> },
         ],
-        "Databases & Tools": [
-            { name: "MongoDB", icon: <SiMongodb /> },
+        "Frameworks & Libraries": [
+            { name: "React", icon: <SiReact /> },
+            { name: "React Native", icon: <FaMobileAlt /> },
+            { name: "FastAPI", icon: <SiFastapi /> },
+            { name: "Next.js", icon: <SiNextdotjs /> },
+            { name: "Streamlit", icon: <SiStreamlit /> },
+            { name: "LangChain", icon: <SiLangchain /> },
+        ],
+        "Databases & Vector Stores": [
             { name: "PostgreSQL", icon: <SiPostgresql /> },
-            { name: "FAISS", icon: <FaMeta /> },
-            { name: "Pinecone", },
-            { name: "Redis", icon: <SiRedis /> },
-            { name: "Figma", icon: <SiFigma /> }
-
+            { name: "MySQL", icon: <SiMysql /> },
+            { name: "SQL Server", icon: <FaServer /> },
+            { name: "ChromaDB", icon: <FaDatabase /> },
         ],
-        "Cloud & DevOps": [
-            { name: "Git & GitHub", icon: <SiGit /> },
+        "Developer Tools & MLOps": [
             { name: "Docker", icon: <SiDocker /> },
-            { name: "CI/CD Pipeline", icon: <SiGit /> },
-            { name: "Cloud Deployment", icon: <CiCloud /> },
-            { name: "Azure", icon: <VscAzure /> }
-        ]
-    },
+            { name: "Git & GitHub", icon: <SiGit /> },
+            { name: "CI/CD", icon: <FaCogs /> },
+            { name: "REST APIs", icon: <TbApi /> },
+            { name: "Model Deployment", icon: <FaRocket /> },
+            { name: "Power BI", icon: <FaChartBar /> },
+        ],
+    } as Record<string, SkillItem[]>,
 
     projects: [
         {
-            title: "InstantLedger - AI-Powered Expense Tracker",
-            description: "Built a Android expense tracker with 3 intelligent input modes: automated SMS notification parsing via Headless JS, AI-powered receipt scanning (PaddleOCR + custom SpaCy NER), and natural language voice entry with regex + NLP extraction.",
-            tech: ["React Native (Expo)", "FastAPI", "Python", "PostgreSQL (Neon)", "PaddleOCR", "SpaCy", "JWT", "SQLAlchemy", "Docker"],
+            title: "FreeAutoSubtitles",
+            subtitle: "100% Client-Side AI Video Captioning Platform",
+            badge: "Live in Production",
+            featured: true,
+            description:
+                "Built and deployed a 100% client-side AI video captioning web app running speech-to-text locally in the browser with WebGPU and WebAssembly — ensuring zero media uploads, zero server inference costs, and offline reuse via local model caching.",
+            highlights: [
+                "On-device multilingual transcription for English, Hindi (with 1-click Devanagari-to-Hinglish transliteration), and Spanish using audio noise reduction and pause-based speech chunking.",
+                "Interactive caption editor featuring an audio waveform timeline, animated subtitle styles, and 9:16 reframing for Reels & Shorts.",
+                "Watermark-free in-browser MP4 video burn-in alongside SRT, VTT, and ASS subtitle exports.",
+            ],
+            tech: ["React", "TypeScript", "ONNX Runtime", "WebGPU", "WebAssembly"],
+            image: "/images/freeautosubtitles.png",
+            demo: "https://freeautosubtitles.com/",
+            demoLabel: "Launch Live Site",
+        },
+        {
+            title: "InstantLedger — AI Expense Tracker",
+            description:
+                "Built an Android expense tracker with 3 AI-driven input pipelines: SMS notification listener, receipt OCR scanner (Computer Vision), and voice-to-expense NLP parser, powered by a custom spaCy NER model and FastAPI backend with JWT authentication.",
+            tech: ["React Native", "FastAPI", "PostgreSQL", "PaddleOCR", "spaCy", "JWT"],
             image: "/images/instantledger.jpg",
             github: "https://github.com/princesachan1/Expense_app",
         },
         {
             title: "RAG-Based Legal Chatbot",
-            description: "Built RAG-powered chatbot using LangChain & Qwen LLM for Indian legal queries. Implemented vector search with ChromaDB across 32 legal documents",
-            tech: ["Streamlit", "Python", "ChromaDB", "LangChain", "Qwen LLM"],
+            description:
+                "Built a Retrieval-Augmented Generation (RAG) chatbot with Streamlit, LangChain, and Qwen for Indian legal queries, implementing semantic search with ChromaDB embeddings across 32 legal documents to contextually ground responses.",
+            tech: ["RAG", "Streamlit", "LangChain", "Qwen", "ChromaDB"],
             image: "/images/legal_bot.JPG",
             github: "https://github.com/princesachan1/Project-AiLegalBot",
-            demo: "https://huggingface.co/spaces/Ragabhai/Legal-Bot"
+            demo: "https://huggingface.co/spaces/Ragabhai/Legal-Bot",
+            demoLabel: "Live Demo",
         },
         {
             title: "Verdant-EcoSystem",
-            description: "A full-stack food delivery platform featuring advanced AI analytics, real-time intelligence dashboards, and eco-rewards. Built with React, Flask, PostgreSQL, and high-performance C modules.",
-            tech: ["Python", "Flask", "React", "PostgreSQL", "C"],
+            description:
+                "A full-stack food delivery platform featuring AI-driven analytics, real-time intelligence dashboards, and eco-rewards — built with React, Flask, PostgreSQL, and high-performance C modules.",
+            tech: ["React", "Python", "Flask", "PostgreSQL", "C"],
             image: "/images/verdantproject.JPG",
             github: "https://github.com/princesachan1/verdant-EcoSystem",
-            demo: "https://verdant-eco-system.vercel.app/"
+            demo: "https://verdant-eco-system.vercel.app/",
+            demoLabel: "Live Demo",
         },
+    ] as ProjectItem[],
 
+    certifications: [
         {
-            title: "Portfolio V1",
-            description: "The first iteration of my personal portfolio showcasing my early web development skills.",
-            tech: ["next.js", "tailwindcss", "typescript"],
-            image: "/images/portfolio.JPG",
-            github: "https://github.com/princesachan1/prince-portfolio",
-            demo: "https://princeportfolio2.vercel.app/"
+            title: "AI Code Sarathi — AI-Assisted Developer Workshop",
+            issuer: "TruScholar Verified Credential",
+            credentialUrl: "https://app.truscholar.io/profile?credId=6a0ffe9fdaff3a6b49f80e4f",
         },
-    ],
+        {
+            title: "Predictive Modeling Fundamentals",
+            issuer: "IBM Skills Network",
+            credentialUrl: "https://courses.cognitiveclass.ai/certificates/0758df5371564ed0930904777dfaac00",
+        },
+        {
+            title: "AI/DS Industry Certification",
+            issuer: "Verified Credential",
+            credentialUrl: "https://drive.google.com/file/d/19WJ9-qKYAYOu2yWQ_Kx8KdvdMqx5LE1M/view?usp=sharing",
+        },
+    ] as CertificationItem[],
 
     contact: {
-        title: "Get In Touch",
-        description: "I'm always open to discussing new projects, creative ideas, or opportunities to be part of your visions. Feel free to reach out!",
+        title: "Let's Build Something Meaningful",
+        description:
+            "I'm actively looking for AI/ML, data science, and full-stack opportunities — and always open to collaborating on ambitious projects. Feel free to reach out!",
+        email: "prince21sachan@gmail.com",
+        location: "Dehradun, India",
         socials: [
-            { icon: <FaGithub />, href: "https://github.com/princesachan1" },
-            { icon: <FaLinkedin />, href: "https://www.linkedin.com/in/princesachan/" },
-            { icon: <FaSquareXTwitter />, href: "https://twitter.com" },
-        ]
-    }
+            { label: "GitHub", icon: <FaGithub />, href: "https://github.com/princesachan1" },
+            { label: "LinkedIn", icon: <FaLinkedin />, href: "https://www.linkedin.com/in/princesachan/" },
+            { label: "FreeAutoSubtitles", icon: <LuGlobe />, href: "https://freeautosubtitles.com/" },
+            { label: "Email", icon: <FaEnvelope />, href: "mailto:prince21sachan@gmail.com" },
+        ] as SocialItem[],
+    },
 };

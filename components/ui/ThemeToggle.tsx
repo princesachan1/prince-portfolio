@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { FiSun, FiMoon } from "react-icons/fi";
 import { useTheme } from "@/contexts/ThemeContext";
 
@@ -10,37 +10,32 @@ export const ThemeToggle = () => {
     if (!mounted) return null;
 
     return (
-        <AnimatePresence>
-            <motion.button
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5 }}
-                onClick={toggleTheme}
-                className="fixed top-8 right-8 z-50 w-14 h-14 rounded-2xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border-2 border-slate-900/10 dark:border-white/10 shadow-xl hover:shadow-2xl transition-all duration-300 flex items-center justify-center group"
-                whileHover={{ scale: 1.1, rotate: 180 }}
-                whileTap={{ scale: 0.9 }}
+        <motion.button
+            type="button"
+            initial={{ opacity: 0, y: -16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.25 }}
+            onClick={toggleTheme}
+            aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
+            className="fixed top-5 right-5 sm:top-7 sm:right-7 z-50 w-12 h-12 rounded-2xl bg-surface/90 backdrop-blur-xl border border-border shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center group cursor-pointer"
+            whileHover={{ scale: 1.06 }}
+            whileTap={{ scale: 0.92 }}
+        >
+            <motion.div
+                initial={false}
+                animate={{ rotate: theme === "dark" ? 180 : 0 }}
+                transition={{ duration: 0.4, type: "spring" }}
             >
-                {/* Background glow */}
-                <div className="absolute inset-0 rounded-2xl bg-slate-900/5 dark:bg-white/5 blur-xl scale-150 group-hover:scale-[2] transition-transform" />
+                {theme === "light" ? (
+                    <FiMoon className="w-5 h-5 text-foreground" />
+                ) : (
+                    <FiSun className="w-5 h-5 text-foreground" />
+                )}
+            </motion.div>
 
-                <motion.div
-                    initial={false}
-                    animate={{ rotate: theme === "dark" ? 180 : 0 }}
-                    transition={{ duration: 0.5, type: "spring" }}
-                    className="relative"
-                >
-                    {theme === "light" ? (
-                        <FiSun className="w-6 h-6 text-foreground" />
-                    ) : (
-                        <FiMoon className="w-6 h-6 text-foreground" />
-                    )}
-                </motion.div>
-
-                {/* Tooltip */}
-                <span className="absolute top-full mt-2 px-3 py-1.5 rounded-lg bg-black dark:bg-white text-white dark:text-black text-xs font-bold opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
-                    {theme === "light" ? "Dark Mode" : "Light Mode"}
-                </span>
-            </motion.button>
-        </AnimatePresence>
+            <span className="absolute top-full mt-2 right-0 px-3 py-1 rounded-lg bg-foreground text-background text-xs font-semibold opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none shadow-md">
+                {theme === "light" ? "Dark Mode" : "Light Mode"}
+            </span>
+        </motion.button>
     );
 };

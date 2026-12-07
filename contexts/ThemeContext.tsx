@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useSyncExternalStore } from "react";
 
 type Theme = "light" | "dark";
 
@@ -12,40 +12,57 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
-export function ThemeProvider({ children }: { children: React.ReactNode }) {
-    const [theme, setTheme] = useState<Theme>("light");
-    const [mounted, setMounted] = useState(false);
+const listeners = new Set<() => void>();
 
-    useEffect(() => {
-        setMounted(true);
-        // Get theme from localStorage or default to light
-        const savedTheme = localStorage.getItem("theme") as Theme | null;
-        if (savedTheme) {
-            setTheme(savedTheme);
-            if (savedTheme === 'dark') {
-                document.documentElement.classList.add('dark');
-            } else {
-                document.documentElement.classList.remove('dark');
-            }
-            document.documentElement.setAttribute("data-theme", savedTheme);
-        }
-    }, []);
+function emitThemeChange() {
+    listeners.forEach((listener) => listener());
+}
 
-    useEffect(() => {
-        if (mounted) {
-            localStorage.setItem("theme", theme);
-            if (theme === 'dark') {
-                document.documentElement.classList.add('dark');
-            } else {
-                document.documentElement.classList.remove('dark');
-            }
-            document.documentElement.setAttribute("data-theme", theme);
-        }
-    }, [theme, mounted]);
-
-    const toggleTheme = () => {
-        setTheme((prev) => (prev === "light" ? "dark" : "light"));
+function subscribeTheme(listener: () => void) {
+    listeners.add(listener);
+    const onStorage = (event: StorageEvent) => {
+        if (event.key === "theme") listener();
     };
+    window.addEventListener("storage", onStorage);
+    return () => {
+        listeners.delete(listener);
+        window.removeEventListener("storage", onStorage);
+    };
+}
+
+function getThemeSnapshot(): Theme {
+    const saved = localStorage.getItem("theme");
+    return saved === "dark" ? "dark" : "light";
+}
+
+function getServerThemeSnapshot(): Theme {
+    return "light";
+}
+
+const emptySubscribe = () => () => {};
+
+export function ThemeProvider({ children }: { children: React.ReactNode }) {
+    const mounted = useSyncExternalStore(
+        emptySubscribe,
+        () => true,
+        () => false
+    );
+    const theme = useSyncExternalStore(
+        subscribeTheme,
+        getThemeSnapshot,
+        getServerThemeSnapshot
+    );
+
+    useEffect(() => {
+        document.documentElement.classList.toggle("dark", theme === "dark");
+        document.documentElement.setAttribute("data-theme", theme);
+    }, [theme]);
+
+    const toggleTheme = useCallback(() => {
+        const next: Theme = getThemeSnapshot() === "light" ? "dark" : "light";
+        localStorage.setItem("theme", next);
+        emitThemeChange();
+    }, []);
 
     return (
         <ThemeContext.Provider value={{ theme, toggleTheme, mounted }}>
